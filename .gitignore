@@ -1,0 +1,14 @@
+*.zip
+*.zip.sha256
+*.exe
+/*.dll
+!shell/vendor/**/*.dll
+build/
+DSH-Win7-*/
+WebView2Runtime/
+node/
+runtime/
+smoke-*/
+*.log
+.DS_Store
+Thumbs.db
