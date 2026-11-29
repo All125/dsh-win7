@@ -7,13 +7,19 @@
 
 | 文件名 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `DSH-Win7-0.2.3-alpha3.zip` | `512,663,299` bytes (`488.91 MiB`) | `c548426a6f59d94ef67d0b0ac9af6df5f4beb2b1181efdf97d434fe876e6a283` |
-| `DSH-Win7-0.2.3-alpha3.zip.sha256` | — | 同上压缩包校验文件 |
+| [DSH-Win7-0.2.3-alpha3.zip](https://github.com/All125/dsh-win7/releases/download/v0.2.3-alpha.3-win7/DSH-Win7-0.2.3-alpha3.zip) | `512,663,299` bytes (`488.91 MiB`) | `c548426a6f59d94ef67d0b0ac9af6df5f4beb2b1181efdf97d434fe876e6a283` |
+| [DSH-Win7-0.2.3-alpha3.zip.sha256](https://github.com/All125/dsh-win7/releases/download/v0.2.3-alpha.3-win7/DSH-Win7-0.2.3-alpha3.zip.sha256) | `92` bytes | 压缩包校验文件 |
 
-校验命令（PowerShell）：
-```powershell
-Get-FileHash .\DSH-Win7-0.2.3-alpha3.zip -Algorithm SHA256
+Windows 7 原生命令提示符（CMD）校验命令（Win7 自带 PowerShell 2.0 不支持 `Get-FileHash`，请使用 `certutil`）：
+```cmd
+certutil -hashfile DSH-Win7-0.2.3-alpha3.zip SHA256
 ```
+
+## Win7 快速使用
+1. **下载完整压缩包**：点击上方 **`DSH-Win7-0.2.3-alpha3.zip`**（**不要下载 `Source code (zip)`**，源码包内不含可执行程序与运行环境）。
+2. **校验文件**：运行上面的 `certutil -hashfile` 命令，核对哈希值为 `c548426a6f59d94ef67d0b0ac9af6df5f4beb2b1181efdf97d434fe876e6a283`。
+3. **解除锁定并解压到短路径**：右键压缩包 -> 属性 -> 若有“解除锁定”则先解除，然后使用 **7-Zip / Bandizip** 解压到较短目录（例如 `C:\dsh\DSH-Win7-0.2.3-alpha3`，避免超过 Windows `260` 字符路径上限）。
+4. **直接启动**：双击运行目录内的 **`dsh-desktop-win7.exe`**（内置 Node `18.20.2` 与 WebView2 `109.0.1518.140` 及 VC++ 运行库，无需额外安装），按引导点击 **“继续” -> 选择工作区 -> 登录或配置 API Key** 即可使用。
 
 ## 本版更新要点（对比 `0.2.2-rc.3-win7`）
 - **上游同步至 `dsh-v0.2.3-alpha.3`**：集成新版本界面与插件能力，包名与目录独立于旧版（`DSH-Win7-0.2.3-alpha3\`），可直接并行共存体验。
