@@ -4,7 +4,7 @@
 //   - "in srgb, X N%, transparent" with N >= 50  -> transparent (overlays
 //     would otherwise turn solid and cover content; dropping them is safe)
 //   - any other mix (tints, borders, var-to-var) -> the first mixed color,
-//     i.e. the plain token (Reasonix-style safe-first-color fallback)
+//     i.e. the plain token (safe-first-color fallback)
 // Chromium 111+ parses both and the later declaration wins; Chromium 109
 // keeps the fallback. Run after every frontend dist rebuild.
 import { readFileSync, writeFileSync } from 'node:fs'

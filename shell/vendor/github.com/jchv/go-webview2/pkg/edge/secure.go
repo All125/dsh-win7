@@ -1,7 +1,7 @@
 package edge
 
-// Security boundary for a pinned local origin, ported from the Reasonix
-// Win7 delivery of this library: navigation and popups are cancelled unless
+// Security boundary for a pinned local origin for the Win7 delivery of
+// this library: navigation and popups are cancelled unless
 // the target document is the trusted origin itself, so renderer content
 // cannot redirect the window anywhere else. The dsh host URL already embeds
 // its per-process credential, so no launch cookie is installed here.
